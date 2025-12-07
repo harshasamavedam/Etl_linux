@@ -1,0 +1,45 @@
+version: '3.8' # Recommended modern version
+
+# docker inspect -f '{{.State.Pid}}' 57f21043038 to find PID of any container
+
+services:
+  db:
+    container_name: pg_container
+    image: postgres:latest
+    restart: always
+    environment:
+      - POSTGRES_PASSWORD=myPass
+      - POSTGRES_USER=my_user
+      - POSTGRES_DB=my_database 
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: 
+      - mynet  # <-- FIXED: Space added after hyphen
+      
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - mynet # <-- FIXED: Space added after hyphen
+  
+  scrap: 
+    container_name: selenium_container
+    image: selenium/standalone-chrome:latest
+    ports:
+      - "4444:4444"
+      - "7900:7900"
+    depends_on:
+      - db
+    networks:
+      - mynet # <-- FIXED: Space added after hyphen
+
+volumes:
+  postgres_data:
+
+networks: # <-- FIXED: Changed 'network' to 'networks'
+  mynet:
+    driver: bridge

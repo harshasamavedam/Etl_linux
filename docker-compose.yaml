@@ -14,7 +14,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks: 
-      - mynet  # <-- FIXED: Space added after hyphen
+      - mynet  
       
   adminer:
     image: adminer
@@ -24,7 +24,7 @@ services:
     depends_on:
       - db
     networks:
-      - mynet # <-- FIXED: Space added after hyphen
+      - mynet 
   
   scrap: 
     container_name: selenium_container
@@ -35,11 +35,11 @@ services:
     depends_on:
       - db
     networks:
-      - mynet # <-- FIXED: Space added after hyphen
+      - mynet 
 
 volumes:
   postgres_data:
 
-networks: # <-- FIXED: Changed 'network' to 'networks'
+networks: 
   mynet:
     driver: bridge
